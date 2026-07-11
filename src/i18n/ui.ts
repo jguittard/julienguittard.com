@@ -5,7 +5,7 @@ export const ui = {
   fr: {
     'meta.title': 'Julien Guittard — CTO as a Service · Architecte d’applications web',
     'meta.description':
-      "Julien Guittard, CTO as a Service et architecte d'applications web. 16+ ans d'expérience — PHP, Python, AWS, API-centric & CI/CD.",
+      "Julien Guittard, CTO as a Service et architecte d'applications web. 17+ ans d'expérience — PHP, Python, AWS, API-centric & CI/CD.",
     'card.aria':
       'Carte de visite de Julien Guittard. Activer pour retourner la carte et voir les contacts.',
     'eyebrow.front': 'CARTE DE VISITE — RECTO',
@@ -22,13 +22,13 @@ export const ui = {
   en: {
     'meta.title': 'Julien Guittard — CTO as a Service · Web Application Architect',
     'meta.description':
-      'Julien Guittard, CTO as a Service and web application architect. 16+ years of experience — PHP, Python, AWS, API-centric & CI/CD.',
+      'Julien Guittard, CTO as a Service and web application architect. 17+ years of experience — PHP, Python, AWS, API-centric & CI/CD.',
     'card.aria':
       "Julien Guittard's business card. Activate to flip the card and see contact details.",
     'eyebrow.front': 'BUSINESS CARD — FRONT',
     'eyebrow.back': 'BUSINESS CARD — BACK',
     role: 'CTO as a Service · Web Application Architect',
-    tagline: '16+ years of experience — PHP & Python stacks, AWS ecosystem, API-centric & CI/CD.',
+    tagline: '17+ years of experience — PHP & Python stacks, AWS ecosystem, API-centric & CI/CD.',
     'passion.ppl': 'Private pilot (PPL)',
     'passion.sport': 'Martial arts · CrossFit',
     'passion.edu': 'Community education',
