@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import '@fontsource/montserrat/700.css';
+import '@fontsource/montserrat/800.css';
+import '@fontsource/public-sans/400.css';
+import '@fontsource/public-sans/500.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  /** Pages d'erreur : ajoute noindex et retire canonical/hreflang */
+  noindex?: boolean;
+}
+
+const { locale, noindex = false } = Astro.props;
+const tr = t(locale);
+
+const site = Astro.site!.href.replace(/\/$/, '');
+const paths: Record<Locale, string> = { fr: '/', en: '/en/' };
+const canonical = site + paths[locale];
+
+const title = tr('meta.title');
+const description = tr('meta.description');
+const ogImage = `${site}/og-image.png`;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Julien Guittard',
+  url: `${site}/`,
+  image: `${site}/portrait.webp`,
+  jobTitle:
+    locale === 'fr'
+      ? "CTO as a Service · Architecte d'applications web"
+      : 'CTO as a Service · Web Application Architect',
+  email: 'mailto:hello@julienguittard.com',
+  sameAs: [
+    'https://www.linkedin.com/in/julienguittard',
+    'https://github.com/jguittard',
+    'https://x.com/julienguittard',
+    'https://www.malt.fr/profile/julienguittard',
+  ],
+  knowsAbout: ['PHP', 'Python', 'AWS', 'Software Architecture', 'API design', 'CI/CD'],
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+
+    {/* hreflang : lie les deux versions linguistiques */}
+    {!noindex && <link rel="alternate" hreflang="fr" href={`${site}/`} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={`${site}/en/`} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={`${site}/`} />}
+
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    {/* Open Graph */}
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="julienguittard.com" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta
+      property="og:locale:alternate"
+      content={locale === 'fr' ? 'en_US' : 'fr_FR'}
+    />
+
+    {/* Twitter / X */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@julienguittard" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body
+    class="grid min-h-dvh place-items-center p-6 font-sans text-paper [background:radial-gradient(1100px_620px_at_72%_-12%,var(--color-ink-2),transparent_62%),var(--color-ink)]"
+  >
+    <slot />
+  </body>
+</html>

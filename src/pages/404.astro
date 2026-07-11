@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base locale="fr" noindex>
+  <main class="grid w-full justify-items-center gap-7">
+    {/* Une carte "introuvable", posée de travers comme égarée */}
+    <div class="w-full max-w-[560px] perspective-distant">
+      <div
+        class="relative grid overflow-hidden rounded-2xl bg-paper p-[30px_38px_34px] text-txt shadow-[0_26px_60px_-18px_rgba(0,0,0,0.6),0_6px_16px_-8px_rgba(0,0,0,0.45)] transform-[rotateZ(-2deg)_rotateY(6deg)] after:absolute after:inset-x-0 after:bottom-0 after:h-1.5 after:bg-linear-to-r after:from-teal after:to-teal-deep max-[540px]:p-[22px_22px_26px]"
+      >
+        <div class="flex items-start justify-between gap-4">
+          <span class="pt-1 font-mono text-[11.5px] tracking-[0.16em] text-teal-deep">
+            CARTE INTROUVABLE — CARD NOT FOUND
+          </span>
+          <img src="/logo-jg.png" alt="" width="176" height="176" class="h-12 w-12" />
+        </div>
+
+        <p
+          class="mt-4 font-display text-[clamp(72px,18vw,128px)] leading-none font-extrabold tracking-tight text-teal"
+        >
+          Oups!
+        </p>
+
+        <p class="mt-4 max-w-[44ch] text-[15px] text-muted">
+          Cette page n'existe pas — mais la carte de visite, si.
+          <span class="mt-1 block">This page doesn't exist — the business card does.</span>
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-3 font-mono text-xs tracking-widest">
+          <a
+            href="/"
+            class="rounded-full bg-teal px-5 py-2 font-medium text-ink transition-opacity hover:opacity-85"
+          >
+            → julienguittard.com
+          </a>
+          <a
+            href="/en/"
+            class="rounded-full border border-teal/50 px-5 py-2 text-teal-deep transition-colors hover:bg-teal/10"
+          >
+            → English version
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center font-mono text-xs tracking-[0.08em] text-paper/50 select-none">
+      Erreur 404 · Not found
+    </p>
+  </main>
+</Base>

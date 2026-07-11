@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette dérivée du logo JG (#57B69B) */
+  --color-teal: #57B69B;
+  --color-teal-deep: #2F7A65;
+  --color-ink: #14201C;
+  --color-ink-2: #1C2E27;
+  --color-paper: #FCFDFC;
+  --color-txt: #1B2A25;
+  --color-muted: #5E6E68;
+
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
